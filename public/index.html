@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager — To Do List</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="desk-canvas">
+    <section class="paper-sheet" aria-labelledby="sheet-title">
+      <header class="sheet-header">
+        <p class="sheet-date" id="edition-date"></p>
+        <h1 id="sheet-title">TO DO LIST</h1>
+        <p class="sheet-summary" aria-label="Task summary">
+          <span id="stat-total">0</span> total &middot;
+          <span id="stat-active">0</span> active &middot;
+          <span id="stat-completed">0</span> done
+        </p>
+      </header>
+
+      <form id="task-form" class="composer" novalidate>
+        <input type="hidden" id="task-id" />
+
+        <div class="composer-row">
+          <div class="composer-fields">
+            <input
+              type="text"
+              id="task-title"
+              name="title"
+              class="ruled-input title-input"
+              placeholder="Write a task title..."
+              maxlength="120"
+              aria-label="Task title"
+              required
+            />
+            <input
+              type="text"
+              id="task-description"
+              name="description"
+              class="ruled-input desc-input"
+              placeholder="Add details or notes..."
+              maxlength="500"
+              aria-label="Task description"
+              required
+            />
+          </div>
+
+          <div class="composer-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Add</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancel</button>
+          </div>
+        </div>
+
+        <div class="composer-extra hidden" id="completed-field">
+          <label class="inline-check">
+            <input type="checkbox" id="task-completed" name="completed" />
+            <span>Mark as completed</span>
+          </label>
+        </div>
+
+        <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+      </form>
+
+      <div class="sheet-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="active">Active</button>
+          <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search..."
+            aria-label="Search tasks"
+          />
+          <select id="sort-by" class="ruled-select" aria-label="Sort by field">
+            <option value="id">ID</option>
+            <option value="title">Title</option>
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="sort-order" class="ruled-select" aria-label="Sort direction">
+            <option value="asc">Asc</option>
+            <option value="desc">Desc</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="status-banner" class="alert alert-success hidden" role="status"></div>
+
+      <ul id="task-list" class="checklist" aria-live="polite"></ul>
+
+      <div id="empty-state" class="ruled-empty">
+        <p class="empty-note">Your to-do sheet is blank. Add a task above to begin.</p>
+        <div class="blank-line"><span class="square-box"></span><span class="line-rule"></span></div>
+        <div class="blank-line"><span class="square-box"></span><span class="line-rule"></span></div>
+        <div class="blank-line"><span class="square-box"></span><span class="line-rule"></span></div>
+      </div>
+
+      <nav class="pagination-bar" aria-label="Task pagination">
+        <div class="page-controls">
+          <button type="button" id="prev-page-btn" class="btn btn-ghost btn-sm" disabled>Prev</button>
+          <span id="page-indicator" class="page-indicator">Page 1 of 1</span>
+          <button type="button" id="next-page-btn" class="btn btn-ghost btn-sm" disabled>Next</button>
+        </div>
+      </nav>
+    </section>
+  </main>
+
+  <div
+    id="confirm-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-title"
+    aria-describedby="confirm-message"
+  >
+    <div class="modal-card">
+      <h2 id="confirm-title" class="modal-title">Confirm Action</h2>
+      <p id="confirm-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-ghost btn-sm">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-primary btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
